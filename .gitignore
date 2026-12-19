@@ -1,0 +1,4 @@
+node_modules/
+database/shop.sqlite
+.env
+.DS_Store

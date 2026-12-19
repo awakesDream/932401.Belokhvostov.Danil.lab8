@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог магазина</title><link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">Магазин</a><span>интернет-магазин техники</span><button id="add-product" class="primary">Добавить товар</button></header>
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>Фильтры</h2>
+      <label>Категория<select id="category-filter"><option value="">Все категории</option></select></label>
+      <label>Цена от<input id="min-price" type="number" min="0" placeholder="0"></label>
+      <label>Цена до<input id="max-price" type="number" min="0" placeholder="Без ограничения"></label>
+      <label>Поиск по названию<input id="search" type="search" placeholder="Например, ноутбук"></label>
+      <button id="apply-filters" class="primary full">Применить</button><button id="reset-filters" class="secondary full">Сбросить</button>
+      <p class="hint">Отображается складской остаток каждого товара.</p>
+    </aside>
+    <section class="catalog"><div class="catalog-heading"><div><h1>Каталог товаров</h1><p id="result-count" class="muted"></p></div><div class="cart">Корзина: <strong id="cart-count">0</strong></div></div>
+      <div id="product-list" class="product-grid" aria-live="polite"></div><nav id="pagination" class="pagination" aria-label="Страницы каталога"></nav>
+    </section>
+  </main>
+  <dialog id="product-dialog"><form id="product-form" method="dialog"><div class="dialog-head"><h2 id="dialog-title">Новый товар</h2><button type="button" id="close-dialog" class="icon-button" aria-label="Закрыть">×</button></div>
+    <input type="hidden" id="product-id"><label>Название<input id="product-name" maxlength="120" required></label>
+    <label>Категория<select id="product-category" required></select></label>
+    <div class="form-row"><label>Цена, ₽<input id="product-price" type="number" min="0" step="0.01" required></label><label>Остаток<input id="product-stock" type="number" min="0" step="1" required></label></div>
+    <label>Описание<textarea id="product-description" maxlength="2000" rows="4"></textarea></label><p id="form-error" class="error" role="alert"></p>
+    <div class="dialog-actions"><button type="button" id="cancel-dialog" class="secondary">Отмена</button><button type="submit" class="primary">Сохранить</button></div>
+  </form></dialog>
+  <dialog id="details-dialog"><div class="dialog-head"><h2 id="details-title">Товар</h2><button id="close-details" class="icon-button" aria-label="Закрыть">×</button></div><p id="details-category" class="muted"></p><p id="details-description"></p><p id="details-price" class="price"></p><p id="details-stock"></p></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body></html>
